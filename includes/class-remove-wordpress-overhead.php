@@ -23,6 +23,12 @@ class Remove_Wordpress_Overhead {
 	public $settings = null;
 
 	/**
+	 * Admin API, available only on admin requests.
+	 * @var Remove_Wordpress_Overhead_Admin_API|null
+	 */
+	public $admin = null;
+
+	/**
 	 * The version number.
 	 * @var	 string
 	 * @access  public
@@ -240,6 +246,7 @@ class Remove_Wordpress_Overhead {
 		$options = get_transient( $this->_base . 'transient_settingsv2' );
 		// get transient with options or set it of not available
 		if ( false === $options ) {
+			$options = array();
 			$options['rsd_link']             = get_option( $this->_base . 'remove_rsd_link' );
 			$options['wlwmanifest']          = get_option( $this->_base . 'remove_wlwmanifest_link' );
 			$options['feed_links']           = get_option( $this->_base . 'remove_rss_feed_links' );
